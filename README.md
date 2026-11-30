@@ -17,7 +17,7 @@ append-only development record (`DEVLOG.md`).
 |---|---|
 | Packages | 14 |
 | Nodes | 75 |
-| Tests in the ComfyUI environment | 509 passing |
+| Tests in the ComfyUI environment | 515 passing |
 | Real end-to-end verified | 15 nodes + 3 cross-node chains via the real ComfyUI engine |
 | License | MIT (`packages/**` enforced MIT by `tools/license_gate.py`) |
 
@@ -101,6 +101,18 @@ python tools\verify\facecrop.py
 python tools\verify\resolve_upscale.py
 python tools\verify\canvas_smoke.py   # requires a running ComfyUI on --port
 ```
+
+## Native subgraphs
+
+Search the ComfyUI subgraph blueprints for the following names, or open their JSON files as workflows. The blueprints were tested in ComfyUI 0.46.0 with frontend 1.59.10.
+
+| Blueprint | Controls and output |
+|---|---|
+| [Image Resolution Cap](subgraphs/Image%20Resolution%20Cap.json) | Image, cap in pixels, interpolation and longest-edge selection. Returns the original image when the selected edge is within the cap. The board displays the legacy compatible range 16–16384 px. |
+| [SDXL Recommended Image Size](subgraphs/SDXL%20Recommended%20Image%20Size.json) | Five preset resolutions and landscape or portrait orientation. Outputs width and height as integers. |
+| [CFX Join Nonempty Text](subgraphs/CFX%20Join%20Nonempty%20Text.json) | Five text inputs and a literal separator. Joins occupied inputs in order and preserves whitespace within each input. |
+
+[Workflow consolidation and verification](docs/workflow-consolidation.md)
 
 ## Migrate existing workflows
 

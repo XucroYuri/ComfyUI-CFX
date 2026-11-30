@@ -1,0 +1,460 @@
+{
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 5,
+      "type": "9f7e54dc-c042-5d4d-ab8d-2e723a5786b7",
+      "pos": [
+        280,
+        220
+      ],
+      "size": [
+        315,
+        120
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "choice",
+          "label": "resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "choice"
+          },
+          "link": null
+        },
+        {
+          "name": "choice_1",
+          "label": "aspect",
+          "type": "COMBO",
+          "widget": {
+            "name": "choice_1"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "SDXL Recommended Image Size",
+      "properties": {},
+      "widgets_values": [
+        "Square (1024x1024)",
+        "Portrait"
+      ],
+      "widgets_values_named": {
+        "choice": "Square (1024x1024)",
+        "choice_1": "Portrait"
+      }
+    }
+  ],
+  "links": [],
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "9f7e54dc-c042-5d4d-ab8d-2e723a5786b7",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 4,
+          "lastLinkId": 8,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "SDXL Recommended Image Size",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            0,
+            165,
+            128,
+            70
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            900,
+            165,
+            120,
+            70
+          ]
+        },
+        "inputs": [
+          {
+            "id": "98a7b163-3d21-579e-ac46-9c917074653d",
+            "name": "choice",
+            "label": "resolution",
+            "type": "COMBO",
+            "linkIds": [
+              1
+            ]
+          },
+          {
+            "id": "f9dff4b0-71f2-50e1-8ebb-15839579b3c8",
+            "name": "choice_1",
+            "label": "aspect",
+            "type": "COMBO",
+            "linkIds": [
+              2
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "f3ef521c-3ce2-57b7-92c9-232790c664d1",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              7
+            ]
+          },
+          {
+            "id": "d0925d2e-d17c-57a4-87f9-b1e0d7c74014",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "CustomCombo",
+            "pos": [
+              190,
+              55
+            ],
+            "size": [
+              300,
+              246
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "choice",
+                "label": "resolution",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "STRING",
+                "type": "STRING",
+                "links": null
+              },
+              {
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "title": "resolution",
+            "properties": {
+              "Node name for S&R": "CustomCombo"
+            },
+            "widgets_values": [
+              "Square (1024x1024)",
+              4,
+              "Cinema (1536x640)",
+              "Widescreen (1344x768)",
+              "Photo (1216x832)",
+              "TV (1152x896)",
+              "Square (1024x1024)",
+              ""
+            ]
+          },
+          {
+            "id": 2,
+            "type": "CustomCombo",
+            "pos": [
+              190,
+              350
+            ],
+            "size": [
+              300,
+              158
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "choice",
+                "label": "aspect",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "STRING",
+                "type": "STRING",
+                "links": null
+              },
+              {
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  5,
+                  6
+                ]
+              }
+            ],
+            "title": "aspect",
+            "properties": {
+              "Node name for S&R": "CustomCombo"
+            },
+            "widgets_values": [
+              "Portrait",
+              1,
+              "Landscape",
+              "Portrait",
+              ""
+            ]
+          },
+          {
+            "id": 3,
+            "type": "ComfyMathExpression",
+            "pos": [
+              535,
+              40
+            ],
+            "size": [
+              310,
+              230
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "values.a",
+                "label": "a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 3
+              },
+              {
+                "name": "values.b",
+                "label": "b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 5
+              },
+              {
+                "name": "values.c",
+                "label": "c",
+                "type": "FLOAT,INT,BOOLEAN",
+                "shape": 7,
+                "link": null
+              },
+              {
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  7
+                ]
+              },
+              {
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "Width",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "(\n    (1536 if b == 0 else 640) if a == 0 else\n    (1344 if b == 0 else 768) if a == 1 else\n    (1216 if b == 0 else 832) if a == 2 else\n    (1152 if b == 0 else 896) if a == 3 else\n    1024\n)"
+            ]
+          },
+          {
+            "id": 4,
+            "type": "ComfyMathExpression",
+            "pos": [
+              535,
+              320
+            ],
+            "size": [
+              310,
+              230
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "values.a",
+                "label": "a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 4
+              },
+              {
+                "name": "values.b",
+                "label": "b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6
+              },
+              {
+                "name": "values.c",
+                "label": "c",
+                "type": "FLOAT,INT,BOOLEAN",
+                "shape": 7,
+                "link": null
+              },
+              {
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  8
+                ]
+              },
+              {
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "Height",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "(\n    (640 if b == 0 else 1536) if a == 0 else\n    (768 if b == 0 else 1344) if a == 1 else\n    (832 if b == 0 else 1216) if a == 2 else\n    (896 if b == 0 else 1152) if a == 3 else\n    1024\n)"
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 3,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 5,
+            "origin_id": 2,
+            "origin_slot": 1,
+            "target_id": 3,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 6,
+            "origin_id": 2,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 7,
+            "origin_id": 3,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 4,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "INT"
+          }
+        ],
+        "extra": {},
+        "category": "Utilities",
+        "description": "Returns width and height from five SDXL presets and the selected orientation."
+      }
+    ]
+  },
+  "extra": {}
+}

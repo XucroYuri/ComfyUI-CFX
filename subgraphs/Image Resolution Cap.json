@@ -1,0 +1,718 @@
+{
+  "revision": 0,
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "b3c01f47-4fb8-55e5-9f19-91117f1152dc",
+      "pos": [
+        20,
+        20
+      ],
+      "size": [
+        310,
+        148
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "resolution_cap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "resolution_cap"
+          },
+          "label": "Resolution cap (16–16384 px)"
+        },
+        {
+          "name": "downscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "downscale_method"
+          },
+          "label": "Downscale method"
+        },
+        {
+          "name": "cap_longest_side",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "cap_longest_side"
+          },
+          "label": "Cap longest side"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [
+          [
+            "2",
+            "value"
+          ],
+          [
+            "6",
+            "upscale_method"
+          ],
+          [
+            "3",
+            "value"
+          ]
+        ]
+      },
+      "widgets_values": [],
+      "title": "Image Resolution Cap"
+    }
+  ],
+  "links": [],
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "b3c01f47-4fb8-55e5-9f19-91117f1152dc",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 6,
+          "lastLinkId": 16,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Image Resolution Cap",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -190,
+            150,
+            200,
+            120
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1060,
+            200,
+            150,
+            60
+          ]
+        },
+        "inputs": [
+          {
+            "id": "3576fedc-3060-5fdf-af47-d8b96557998f",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              1,
+              2
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "74feeeec-af34-52d6-90c0-74d66e84f947",
+            "name": "resolution_cap",
+            "type": "INT",
+            "linkIds": [
+              3
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "Resolution cap (16–16384 px)"
+          },
+          {
+            "id": "adb74224-03c8-5b27-8609-071da86d0db8",
+            "name": "downscale_method",
+            "type": "COMBO",
+            "linkIds": [
+              4
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "Downscale method"
+          },
+          {
+            "id": "8d96985a-a803-5679-83a2-2ea676b88a35",
+            "name": "cap_longest_side",
+            "type": "BOOLEAN",
+            "linkIds": [
+              5
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "Cap longest side"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "ffa608a2-2ca2-511c-b896-6d2352cc4f00",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              16
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "GetImageSize",
+            "pos": [
+              40,
+              25
+            ],
+            "size": [
+              200,
+              94
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  7,
+                  11
+                ]
+              },
+              {
+                "name": "batch_size",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetImageSize",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [],
+            "title": "Image dimensions"
+          },
+          {
+            "id": 2,
+            "type": "PrimitiveInt",
+            "pos": [
+              40,
+              175
+            ],
+            "size": [
+              220,
+              96
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "value",
+                "type": "INT",
+                "link": 3,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  8,
+                  12
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PrimitiveInt",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [
+              2048,
+              "fixed"
+            ],
+            "title": "Resolution cap"
+          },
+          {
+            "id": 3,
+            "type": "PrimitiveBoolean",
+            "pos": [
+              40,
+              316
+            ],
+            "size": [
+              220,
+              70
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "value",
+                "type": "BOOLEAN",
+                "link": 5,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  9,
+                  13
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PrimitiveBoolean",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [
+              true
+            ],
+            "title": "Cap longest side"
+          },
+          {
+            "id": 4,
+            "type": "ComfyMathExpression",
+            "pos": [
+              330,
+              25
+            ],
+            "size": [
+              350,
+              232
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6,
+                "label": "a",
+                "localized_name": "values.a"
+              },
+              {
+                "name": "values.b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7,
+                "label": "b",
+                "localized_name": "values.b",
+                "shape": 7
+              },
+              {
+                "name": "values.c",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 8,
+                "label": "c",
+                "localized_name": "values.c",
+                "shape": 7
+              },
+              {
+                "name": "values.d",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 9,
+                "label": "d",
+                "localized_name": "values.d",
+                "shape": 7
+              },
+              {
+                "name": "values.e",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null,
+                "label": "e",
+                "localized_name": "values.e",
+                "shape": 7
+              },
+              {
+                "name": "expression",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "expression"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  14
+                ]
+              },
+              {
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [
+              "max(1, round(a * (c / (max(a, b) if d else min(a, b))))) if (max(a, b) if d else min(a, b)) > c else 0"
+            ],
+            "title": "Target width"
+          },
+          {
+            "id": 5,
+            "type": "ComfyMathExpression",
+            "pos": [
+              330,
+              298
+            ],
+            "size": [
+              350,
+              232
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 10,
+                "label": "a",
+                "localized_name": "values.a"
+              },
+              {
+                "name": "values.b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 11,
+                "label": "b",
+                "localized_name": "values.b",
+                "shape": 7
+              },
+              {
+                "name": "values.c",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 12,
+                "label": "c",
+                "localized_name": "values.c",
+                "shape": 7
+              },
+              {
+                "name": "values.d",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 13,
+                "label": "d",
+                "localized_name": "values.d",
+                "shape": 7
+              },
+              {
+                "name": "values.e",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null,
+                "label": "e",
+                "localized_name": "values.e",
+                "shape": 7
+              },
+              {
+                "name": "expression",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "expression"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  15
+                ]
+              },
+              {
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [
+              "max(1, round(b * (c / (max(a, b) if d else min(a, b))))) if (max(a, b) if d else min(a, b)) > c else 0"
+            ],
+            "title": "Target height"
+          },
+          {
+            "id": 6,
+            "type": "ImageScale",
+            "pos": [
+              755,
+              146
+            ],
+            "size": [
+              258,
+              184
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 2
+              },
+              {
+                "name": "upscale_method",
+                "type": "COMBO",
+                "link": 4,
+                "widget": {
+                  "name": "upscale_method"
+                }
+              },
+              {
+                "name": "width",
+                "type": "INT",
+                "link": 14,
+                "widget": {
+                  "name": "width"
+                }
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "link": 15,
+                "widget": {
+                  "name": "height"
+                }
+              },
+              {
+                "name": "crop",
+                "type": "COMBO",
+                "link": null,
+                "widget": {
+                  "name": "crop"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageScale",
+              "cnr_id": "comfy-core"
+            },
+            "widgets_values": [
+              "area",
+              0,
+              0,
+              "disabled"
+            ],
+            "title": "Scale image"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 6,
+            "target_slot": 1,
+            "type": "COMBO"
+          },
+          {
+            "id": 5,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 6,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 7,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 9,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 3,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 11,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 12,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 13,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 3,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 14,
+            "origin_id": 4,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 15,
+            "origin_id": 5,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 16,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {},
+        "category": "image/transform",
+        "description": "Cap the image by its longest or shortest side, preserving aspect ratio. Enter a cap from 16 to 16384 px. Images within the cap pass through unchanged."
+      }
+    ]
+  },
+  "extra": {}
+}
