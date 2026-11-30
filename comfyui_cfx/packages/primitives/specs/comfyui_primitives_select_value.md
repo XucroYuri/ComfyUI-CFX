@@ -16,4 +16,4 @@ replaces: ["If ANY execute A else B (comfyui-logic)"]
 
 ## 边界与验收
 
-官方 `ComfySwitchNode` 使用 `BOOLEAN` 条件、前端匹配的分支类型和惰性可选分支；`ComfySoftSwitchNode` 还会选择唯一接入的分支。已有 CFX `comfyui_primitives_switch` 使用索引或首个连接，且将 `None` 视为未连接。旧图使用本节点以保留两支的副作用、出错时机和判真语义。`tests/test_primitives_logic_compat.py` 覆盖槽顺序、普通依赖、真值边界和对象身份。
+官方 `ComfySwitchNode` 使用 `BOOLEAN` 条件、前端匹配的分支类型和惰性可选分支。`ComfySoftSwitchNode` 还会选择唯一接入的分支。已有 CFX `comfyui_primitives_switch` 使用索引或首个连接，且将 `None` 视为未连接。旧图使用本节点以保留两支的副作用、出错时机和判真语义。`tests/test_primitives_logic_compat.py` 覆盖槽顺序、普通依赖、真值边界和对象身份。

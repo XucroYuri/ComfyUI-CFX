@@ -68,3 +68,5 @@
 - 2026-11-30 | Spec-Writer | 记录两个官方映射和五个独立兼容节点的契约 | SPEC.md, specs/comfyui_primitives_{emit_int,emit_float,compare_values,select_value,print_value}.md | SPEC
 - 2026-11-30 | Implementer | 用标准运算符、普通依赖和原控件签名实现五节点并注册 | nodes/logic.py, nodes/__init__.py | IMPL
 - 2026-11-30 | Adversary | 审查控件、槽名和通配描述符，核对惰性分支与真实执行差异 | specs/comfyui_primitives_{emit_int,emit_float,compare_values,select_value,print_value}.review.md | REVIEW
+- 2026-11-30 | Verifier | ComfyUI 0.46.0 venv 完成 41 项独立测试、88 项旧/新直接差分，原生提示图复核未选分支异常、列表广播和缓存 | tests/test_primitives_logic_compat.py | VERIFY
+- 2026-11-30 | Verifier | 前端 1.59.10 隔离浏览器完成七种 ID 的控件、链接、编译及保存回读，spec_lint、license_gate、Ruff 通过 | SPEC.md, specs/*.review.md | DONE
