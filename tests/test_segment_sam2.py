@@ -23,9 +23,9 @@ def test_backend_dir_points_at_sam2_node():
     assert backend.backend_dir().endswith("ComfyUI-segment-anything-2")
 
 
-def test_backend_env_override(monkeypatch):
-    monkeypatch.setenv("CFX_SAM2_DIR", "X:/nodes")
-    assert backend.backend_dir().replace("\\", "/") == "X:/nodes/ComfyUI-segment-anything-2"
+def test_backend_env_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("CFX_SAM2_DIR", str(tmp_path))
+    assert backend.backend_dir() == str(tmp_path / "ComfyUI-segment-anything-2")
 
 
 def test_missing_backend_raises(monkeypatch):

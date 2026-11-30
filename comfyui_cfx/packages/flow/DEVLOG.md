@@ -41,3 +41,12 @@
 ## 6. 下一步
 1. 列 rgthree 需包装节点与其 `class_type` 快照；
 2. 定义 wrap 边界（禁跨模块全局状态）。
+
+## 2026-11-30 · Constrain Image List
+
+- 2026-11-30 | Architect | 确认 pysssss 逐帧处理和历史三输出节点的不同调用契约 | specs/comfyui_flow_constrain_image.md | TODO
+- 2026-11-30 | Spec-Writer | 定义六输入、逐帧输出与 Pillow 像素契约 | specs/comfyui_flow_constrain_image_list.md | SPEC
+- 2026-11-30 | Implementer | 保留上游 MIT 声明及计算顺序，注册逐帧节点 | nodes/constrain_image.py | IMPL
+- 2026-11-30 | Adversary | 核对发布接口、完整 MIT 声明和裁剪取整反例 | specs/comfyui_flow_constrain_image_list.review.md | REVIEW
+- 2026-11-30 | Verifier | 25 项新旧节点测试通过，实测 CPU/CUDA 逐帧字节及真实执行器下游结果 | tests/test_flow_constrain_image_list.py, tests/test_flow_constrain_image.py | VERIFY
+- 2026-11-30 | Verifier | Flow 全部 45 项通过，整仓 spec_lint、license_gate 及 Flow Ruff 检查通过 | specs/comfyui_flow_constrain_image_list.review.md | DONE

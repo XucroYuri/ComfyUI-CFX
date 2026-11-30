@@ -18,3 +18,8 @@
 
 ## 节点 ID 前缀
 `comfyui_flow_<verb>_<noun>` · 分类 `ComfyUI-Flow/<Sub>`
+
+## Constrain Image 工作流契约
+
+- `comfyui_flow_constrain_image_list` 对应 `ConstrainImage|pysssss` 的六输入、单个 IMAGE 列表输出，每帧独立执行 CPU/Pillow 缩放。
+- `comfyui_flow_constrain_image` 接受 `image`、最大宽高、布尔裁剪与采样方法，输出批张量及宽、高。

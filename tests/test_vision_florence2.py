@@ -22,9 +22,9 @@ def test_backend_points_at_florence2_node():
     assert backend.backend_dir().endswith("comfyui-florence2")
 
 
-def test_backend_custom_nodes_env_override(monkeypatch):
-    monkeypatch.setenv("CFX_FLORENCE2_DIR", "X:/somewhere/custom_nodes")
-    assert backend.backend_dir().replace("\\", "/") == "X:/somewhere/custom_nodes/comfyui-florence2"
+def test_backend_custom_nodes_env_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("CFX_FLORENCE2_DIR", str(tmp_path))
+    assert backend.backend_dir() == str(tmp_path / "comfyui-florence2")
 
 
 def test_missing_backend_raises_clear_error(monkeypatch):

@@ -6,7 +6,6 @@ version: 1.0.0
 license: MIT
 since: 2026-09-23
 replaces:
-  - "ConstrainImage|pysssss"
   - "ConstrainImageforVideo|pysssss"
 ---
 

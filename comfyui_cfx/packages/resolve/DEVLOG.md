@@ -37,3 +37,12 @@
 
 ## 6. 下一步
 1. 实现 `comfyui_resolve_scale_to_megapixels`。
+
+## 7. Find Perfect Resolution 整合
+
+- 2026-11-30 | Architect | 核对上游许可、作者与行为基准 | specs/comfyui_resolve_fit_resolution.md | TODO
+- 2026-11-30 | Spec-Writer | 登记有序接口、像素转换、形状和实时通知合约 | specs/comfyui_resolve_fit_resolution.md | SPEC
+- 2026-11-30 | Implementer | 按行为实现并注册新节点 | nodes/fit_resolution.py, nodes/__init__.py | IMPL
+- 2026-11-30 | Reviewer | 复核上游来源、五输出、边缘形状与进度，记录逐像素对照 | specs/comfyui_resolve_fit_resolution.review.md | REVIEW
+- 2026-11-30 | Verifier | 14 项独立测试及 539 组双实现对照通过，真实进度包一致 | tests/test_resolve_fit_resolution.py, specs/comfyui_resolve_fit_resolution.review.md | VERIFY
+- 2026-11-30 | Verifier | 干净基线叠加 Resolve 改动，27 项 Resolve 测试及规格、许可门禁通过 | specs/comfyui_resolve_fit_resolution.review.md | DONE

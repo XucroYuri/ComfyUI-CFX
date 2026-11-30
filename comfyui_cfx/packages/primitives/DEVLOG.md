@@ -61,3 +61,10 @@
 ## 6. 下一步
 1. 写 `image_resize` SPEC + 对抗性反例；
 2. 实现并跑通模板链路。
+
+## 7. comfyui-logic 1.0.0 兼容
+
+- 2026-11-30 | Architect | 审查七个注册 ID 的官方和 CFX 候选 | SPEC.md | TODO
+- 2026-11-30 | Spec-Writer | 记录两个官方映射和五个独立兼容节点的契约 | SPEC.md, specs/comfyui_primitives_{emit_int,emit_float,compare_values,select_value,print_value}.md | SPEC
+- 2026-11-30 | Implementer | 用标准运算符、普通依赖和原控件签名实现五节点并注册 | nodes/logic.py, nodes/__init__.py | IMPL
+- 2026-11-30 | Adversary | 审查控件、槽名和通配描述符，核对惰性分支与真实执行差异 | specs/comfyui_primitives_{emit_int,emit_float,compare_values,select_value,print_value}.review.md | REVIEW

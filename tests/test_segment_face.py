@@ -13,9 +13,9 @@ def test_backend_dir_points_at_autocropfaces():
     assert face_backend.backend_dir().endswith("ComfyUI-AutoCropFaces")
 
 
-def test_backend_env_override(monkeypatch):
-    monkeypatch.setenv("CFX_FACECROP_DIR", "X:/nodes")
-    assert face_backend.backend_dir().replace("\\", "/") == "X:/nodes/ComfyUI-AutoCropFaces"
+def test_backend_env_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("CFX_FACECROP_DIR", str(tmp_path))
+    assert face_backend.backend_dir() == str(tmp_path / "ComfyUI-AutoCropFaces")
 
 
 def test_missing_backend_raises(monkeypatch):

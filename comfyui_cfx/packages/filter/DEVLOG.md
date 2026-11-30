@@ -26,3 +26,8 @@
 - 2026-09-24 | Implementer | 实现带阈值钝化掩蔽锐化（复用 high_pass 分离式高斯） | nodes/sharpen.py | IMPL
 - 2026-09-24 | Scribe | 补写契约与对抗性审查并注册节点 | specs/comfyui_filter_sharpen.md, specs/comfyui_filter_sharpen.review.md, nodes/__init__.py | REVIEW
 - 2026-09-24 | Verifier | pytest + spec_lint + license_gate + ruff 全绿 | tests/test_filter_sharpen.py | VERIFY
+- 2026-11-30 | Architect | 核对细节对比上游接口和计算规则 | specs/comfyui_filter_adjust_detail_contrast.md | SPEC
+- 2026-11-30 | Implementer | 移植细节对比滤镜并保留上游 MIT 许可 | nodes/adjust_detail_contrast.py | IMPL
+- 2026-11-30 | Verifier | 核对接口与原 MIT 声明，测试复制边缘、时间权重、设备和块大小 | specs/comfyui_filter_adjust_detail_contrast.review.md | REVIEW
+- 2026-11-30 | Verifier | Filter 33 项测试通过，CPU 200 组与 CUDA 400 组对照原节点，逐元素误差为零 | tests/test_filter_detail_contrast.py | VERIFY
+- 2026-11-30 | Verifier | 确认 Filter 节点注册、域内契约和审查齐全，Ruff 及许可检查通过 | nodes/adjust_detail_contrast.py | DONE

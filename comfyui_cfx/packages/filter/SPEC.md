@@ -9,6 +9,10 @@
 ## 来源（仅行为参考）
 ComfyUI-Image-Filters、was(**MIT**)、RES4LYF、mixlab。
 
+## MIT 移植
+
+`Adjust Detail Contrast` 的实现模块保留上游完整许可。[D3voz/comfyui-image-detail-contrast](https://github.com/D3voz/comfyui-image-detail-contrast)
+
 ## 许可
 MIT；逐项确认。
 

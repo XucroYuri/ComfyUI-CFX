@@ -16,8 +16,8 @@ append-only development record (`DEVLOG.md`).
 | Metric | Value |
 |---|---|
 | Packages | 14 |
-| Nodes | 67 |
-| Unit tests | 409 passing |
+| Nodes | 75 |
+| Tests in the ComfyUI environment | 509 passing |
 | Real end-to-end verified | 15 nodes + 3 cross-node chains via the real ComfyUI engine |
 | License | MIT (`packages/**` enforced MIT by `tools/license_gate.py`) |
 
@@ -27,20 +27,20 @@ See `docs/verification-matrix.md` for the node-by-node verification ledger.
 
 | Package | Nodes | Notes |
 |---|---|---|
-| `ComfyUI-Primitives` | 15 | text / number / logic / image / mask / resolution / seed / save / json bbox |
-| `ComfyUI-Flow` | 6 | string function, show text, constrain image, repeater, load/save text |
+| `ComfyUI-Primitives` | 20 | text, numeric values, comparison and selection, debug output, image, mask, resolution, seed, save, JSON bbox |
+| `ComfyUI-Flow` | 7 | string function, show text, batch and per-frame image constraints, repeater, load/save text |
 | `ComfyUI-Vision` | 10 | Florence-2 load/run/region, WD14 tagger, BLIP, BLIP2, Qwen2.5/3-VL, CLIP interrogator, caption clean, tags filter |
 | `ComfyUI-Segment` | 12 | annotations↔mask, mask↔bbox, GroundingDINO, text→mask, SAM2 load/mask/points/auto, SEGS compat, matting, face crop |
 | `ComfyUI-Inpaint` | 4 | crop-by-mask, stitch, outpaint canvas, outpaint to ratio |
 | `ComfyUI-ControlNet` | 4 | canny, lineart, normal-from-depth, [PoseWear reference picker](workflows/posewear/README.md) |
-| `ComfyUI-Resolve` | 2 | scale to megapixels, tiled model upscale |
+| `ComfyUI-Resolve` | 3 | scale to megapixels, tiled model upscale, aligned image and mask resizing |
 | `ComfyUI-Depth3D` | 2 | normalize depth, colormap |
 | `ComfyUI-Sampling` | 2 | split sigmas, sigma shift |
 | `ComfyUI-Video` | 2 | frame range, pad frames |
 | `ComfyUI-Flux` | 2 | conditioning blend, conditioning concat |
 | `ComfyUI-Audio` | 2 | trim silence, normalize |
 | `ComfyUI-Loaders` | 2 | GGUF header, safetensors info |
-| `ComfyUI-Filter` | 2 | high pass, sharpen |
+| `ComfyUI-Filter` | 3 | high pass, sharpen, detail contrast with optional temporal smoothing |
 
 ## Install
 
@@ -105,8 +105,10 @@ python tools\verify\canvas_smoke.py   # requires a running ComfyUI on --port
 ## Migrate existing workflows
 
 ```bat
-python tools\migrate.py my_workflow.json -o migrated.json
+python tools\migrate.py my_workflow.json --compatible-only -o migrated.json
 ```
+
+With `--compatible-only`, the tool preserves saved inputs, widgets and output slots while updating supported node types in canvases, nested subgraphs and API prompts. The broader mapping without that flag requires manual input and link review.
 
 ## License
 
